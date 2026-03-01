@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MedPack</string>
+    
+    <!-- Authentication -->
+    <string name="login">Login</string>
+    <string name="logout">Logout</string>
+    <string name="login_with_google">Sign in with Google</string>
+    <string name="select_role">Select your role</string>
+    <string name="admin">Admin</string>
+    <string name="buyer">Buyer</string>
+    <string name="office">Office</string>
+    <string name="continue_text">Continue</string>
+    <string name="skip">Skip</string>
+    <string name="welcome_message">Welcome to MedPack</string>
+    
+    <!-- Navigation -->
+    <string name="home">Home</string>
+    <string name="products">Products</string>
+    <string name="cart">Cart</string>
+    <string name="orders">Orders</string>
+    <string name="settings">Settings</string>
+    <string name="profile">Profile</string>
+    
+    <!-- Products -->
+    <string name="add_product">Add Product</string>
+    <string name="edit_product">Edit Product</string>
+    <string name="product_name">Product Name</string>
+    <string name="product_description">Description</string>
+    <string name="product_category">Category</string>
+    <string name="product_price">Price</string>
+    <string name="product_stock">Stock Quantity</string>
+    <string name="product_sku">SKU</string>
+    <string name="product_expiry">Expiration Date</string>
+    <string name="product_barcode">Barcode</string>
+    <string name="scan_barcode">Scan Barcode</string>
+    <string name="select_images">Select Images</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="search_products">Search products...</string>
+    <string name="filter">Filter</string>
+    <string name="all_categories">All Categories</string>
+    <string name="no_products">No products found</string>
+    <string name="out_of_stock">Out of stock</string>
+    <string name="in_stock">In stock</string>
+    
+    <!-- Cart -->
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="remove_from_cart">Remove</string>
+    <string name="cart_empty">Your cart is empty</string>
+    <string name="cart_total">Total</string>
+    <string name="checkout">Checkout</string>
+    <string name="quantity">Quantity</string>
+    <string name="update_quantity">Update Quantity</string>
+    <string name="clear_cart">Clear Cart</string>
+    
+    <!-- Orders -->
+    <string name="order_details">Order Details</string>
+    <string name="order_number">Order #</string>
+    <string name="order_date">Date</string>
+    <string name="order_status">Status</string>
+    <string name="order_items">Items</string>
+    <string name="order_total">Total</string>
+    <string name="pending">Pending</string>
+    <string name="approved">Approved</string>
+    <string name="sent">Sent</string>
+    <string name="completed">Completed</string>
+    <string name="rejected">Rejected</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+    <string name="mark_sent">Mark as Sent</string>
+    <string name="reject_reason">Rejection Reason</string>
+    <string name="no_orders">No orders found</string>
+    <string name="generate_pdf">Generate PDF</string>
+    <string name="download_pdf">Download PDF</string>
+    <string name="share_via_whatsapp">Share via WhatsApp</string>
+    <string name="send_via_sms">Send via SMS</string>
+    
+    <!-- Checkout -->
+    <string name="checkout_title">Checkout</string>
+    <string name="customer_details">Customer Details</string>
+    <string name="delivery_address">Delivery Address</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="salesperson">Salesperson</string>
+    <string name="order_notes">Order Notes (optional)</string>
+    <string name="place_order">Place Order</string>
+    <string name="order_placed">Order placed successfully!</string>
+    <string name="confirm_order">Confirm Order</string>
+    
+    <!-- Settings -->
+    <string name="dark_mode">Dark Mode</string>
+    <string name="language">Language</string>
+    <string name="notifications">Notifications</string>
+    <string name="about">About</string>
+    <string name="version">Version</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_conditions">Terms and Conditions</string>
+    <string name="whatsapp_numbers">WhatsApp Numbers</string>
+    <string name="add_number">Add Number</string>
+    <string name="manage_users">Manage Users</string>
+    <string name="app_settings">App Settings</string>
+    
+    <!-- Profile -->
+    <string name="edit_profile">Edit Profile</string>
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="address">Address</string>
+    <string name="save_profile">Save Profile</string>
+    <string name="profile_updated">Profile updated successfully</string>
+    
+    <!-- Errors -->
+    <string name="error_loading">Error loading data</string>
+    <string name="error_saving">Error saving data</string>
+    <string name="error_network">Network error</string>
+    <string name="error_unknown">An error occurred</string>
+    <string name="try_again">Try Again</string>
+    <string name="required_field">This field is required</string>
+    <string name="invalid_price">Invalid price</string>
+    <string name="invalid_quantity">Invalid quantity</string>
+    
+    <!-- Success messages -->
+    <string name="success">Success</string>
+    <string name="product_saved">Product saved successfully</string>
+    <string name="product_deleted">Product deleted</string>
+    <string name="order_approved">Order approved</string>
+    <string name="order_rejected">Order rejected</string>
+    <string name="order_sent">Order marked as sent</string>
+    
+    <!-- WhatsApp -->
+    <string name="whatsapp_not_installed">WhatsApp is not installed</string>
+    <string name="sms_sent">SMS sent successfully</string>
+    <string name="sms_failed">Failed to send SMS</string>
+    
+    <!-- Notifications -->
+    <string name="new_order">New Order</string>
+    <string name="order_approved_notification">Your order has been approved</string>
+    <string name="order_rejected_notification">Your order has been rejected</string>
+    <string name="order_sent_notification">Your order has been sent</string>
+    
+    <!-- Misc -->
+    <string name="loading">Loading...</string>
+    <string name="no_data">No data available</string>
+    <string name="refresh">Refresh</string>
+    <string name="apply">Apply</string>
+    <string name="confirm">Confirm</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="back">Back</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="full_name">Full Name</string>
+    <string name="phone">Phone</string>
+    <string name="status_rejected">Rejected</string>
+    <string name="category_all">All Categories</string>
+    <string name="products_count">%d products</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="role_buyer">Buyer</string>
+    <string name="role_office">Office</string>
+    <string name="role_admin">Admin</string>
+    <string name="shopping_cart">Shopping Cart</string>
+    <string name="remove">Remove</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="role_buyer">Buyer</string>
+    <string name="role_office">Office</string>
+    <string name="role_admin">Admin</string>
+    <string name="shopping_cart">Shopping Cart</string>
+    <string name="remove">Remove</string>
+</resources>
