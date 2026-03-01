@@ -39,7 +39,7 @@ class AuthViewModel @Inject constructor(
             authRepository.currentUser.collect { user ->
                 if (user != null) {
                     // Check if user has role
-                    val userResult = authRepository.getUserById(user.uid)
+                    val userResult = authRepository.getUserById(user.id)
                     userResult.onSuccess { fullUser ->
                         _authState.value = AuthState(
                             isLoading = false,
@@ -69,7 +69,7 @@ class AuthViewModel @Inject constructor(
             authRepository.signInWithGoogle(idToken)
                 .onSuccess { user ->
                     // Check if role needs to be selected
-                    val userResult = authRepository.getUserById(user.uid)
+                    val userResult = authRepository.getUserById(user.id)
                     userResult.onSuccess { fullUser ->
                         _authState.value = AuthState(
                             isLoading = false,
