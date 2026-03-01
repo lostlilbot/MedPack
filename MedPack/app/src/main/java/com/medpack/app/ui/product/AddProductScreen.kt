@@ -85,7 +85,7 @@ fun AddProductScreen(
                 onExpandedChange = { expanded = it }
             ) {
                 OutlinedTextField(
-                    value = category.name,
+                    value = category.displayName,
                     onValueChange = {},
                     readOnly = true,
                     label = { Text(stringResource(R.string.product_category)) },
@@ -98,9 +98,9 @@ fun AddProductScreen(
                     expanded = expanded,
                     onDismissRequest = { expanded = false }
                 ) {
-                    ProductCategory.values().forEach { cat ->
+                    ProductCategory.all.forEach { cat ->
                         DropdownMenuItem(
-                            text = { Text(cat.name) },
+                            text = { Text(cat.displayName) },
                             onClick = {
                                 category = cat
                                 expanded = false

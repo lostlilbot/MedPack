@@ -156,11 +156,11 @@ private fun CartItemRow(item: CartItem) {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
-            text = "${item.product?.name ?: "Product"} x${item.quantity}",
+            text = "${item.productName} x${item.quantity}",
             style = MaterialTheme.typography.bodyMedium
         )
         Text(
-            text = "$${String.format("%.2f", item.totalPrice)}",
+            text = "${String.format("%.2f", item.total)}",
             style = MaterialTheme.typography.bodyMedium
         )
     }

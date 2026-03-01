@@ -36,7 +36,7 @@ class ProductsViewModel @Inject constructor(
     fun loadProductsByCategory(category: ProductCategory) {
         viewModelScope.launch {
             _isLoading.value = true
-            productRepository.getProductsByCategory(category).collect { productsList ->
+            productRepository.getProductsByCategory(category.name).collect { productsList ->
                 _products.value = productsList
                 _isLoading.value = false
             }

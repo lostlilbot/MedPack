@@ -57,7 +57,7 @@ fun OrderDetailScreen(
                 
                 // Status
                 Text(
-                    text = "Status: ${ord.status.name}",
+                    text = "Status: ${ord.status}",
                     style = MaterialTheme.typography.titleMedium
                 )
                 
@@ -69,7 +69,6 @@ fun OrderDetailScreen(
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text("Name: ${ord.buyerName}")
-                Text("Email: ${ord.buyerEmail}")
                 Text("Phone: ${ord.buyerPhone}")
                 Text("Address: ${ord.buyerAddress}")
                 
@@ -83,7 +82,7 @@ fun OrderDetailScreen(
                 ord.items.forEach { item ->
                     Divider(modifier = Modifier.padding(vertical = 4.dp))
                     Text("${item.productName} x${item.quantity}")
-                    Text("$${String.format("%.2f", item.unitPrice)} each - Subtotal: $${String.format("%.2f", item.subtotal)}")
+                    Text("${String.format("%.2f", item.price)} each - Subtotal: ${String.format("%.2f", item.total)}")
                 }
                 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -101,7 +100,7 @@ fun OrderDetailScreen(
                 Spacer(modifier = Modifier.height(24.dp))
                 
                 // Action Buttons (for Office/Admin)
-                if (ord.status == OrderStatus.PENDING) {
+                if (ord.status == OrderStatus.PENDING.name.lowercase()) {
                     Button(
                         onClick = { viewModel.approveOrder(ord.id) },
                         modifier = Modifier.fillMaxWidth()
@@ -117,7 +116,7 @@ fun OrderDetailScreen(
                     }
                 }
                 
-                if (ord.status == OrderStatus.APPROVED) {
+                if (ord.status == OrderStatus.APPROVED.name.lowercase()) {
                     Button(
                         onClick = { viewModel.markAsSent(ord.id) },
                         modifier = Modifier.fillMaxWidth()

@@ -17,13 +17,19 @@ data class Product(
     val isInStock: Boolean get() = stockQuantity > 0
 }
 
-object ProductCategory {
-    const val ANTIBIOTICS = "Antibiotics"
-    const val DEVICES = "Devices"
-    const val SUPPLIES = "Supplies"
-    const val MEDICATIONS = "Medications"
-    const val EQUIPMENT = "Equipment"
-    const val OTHER = "Other"
+enum class ProductCategory(val displayName: String) {
+    ANTIBIOTICS("Antibiotics"),
+    DEVICES("Devices"),
+    SUPPLIES("Supplies"),
+    MEDICATIONS("Medications"),
+    EQUIPMENT("Equipment"),
+    OTHER("Other");
     
-    val all = listOf(ANTIBIOTICS, DEVICES, SUPPLIES, MEDICATIONS, EQUIPMENT, OTHER)
+    companion object {
+        fun fromString(value: String): ProductCategory {
+            return entries.find { it.name.equals(value, ignoreCase = true) } ?: OTHER
+        }
+        
+        val all: List<ProductCategory> get() = entries.toList()
+    }
 }

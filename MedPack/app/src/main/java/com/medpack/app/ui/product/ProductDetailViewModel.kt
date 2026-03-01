@@ -39,9 +39,22 @@ class ProductDetailViewModel @Inject constructor(
     fun addToCart(productId: String, quantity: Int) {
         viewModelScope.launch {
             val userId = "current_user" // In production, get from auth
-            cartRepository.addToCart(userId, productId, quantity)
-                .onSuccess { _addToCartResult.value = Result.success(Unit) }
-                .onFailure { _addToCartResult.value = Result.failure(it) }
+            
+            // Get product details first
+            val product = productRepository.getProductById(productId)
+            if (product != null) {
+                val cartItem = com.medpack.app.domain.model.CartItem(
+                    productId = product.id,
+                    productName = product.name,
+                    productImageUrl = product.imageUrls.firstOrNull() ?: "",
+                    price = product.price,
+                    quantity = quantity,
+                    userId = userId
+                )
+                cartRepository.addToCart(userId, cartItem)
+                    .onSuccess { _addToCartResult.value = Result.success(Unit) }
+                    .onFailure { _addToCartResult.value = Result.failure(it) }
+            }
         }
     }
 

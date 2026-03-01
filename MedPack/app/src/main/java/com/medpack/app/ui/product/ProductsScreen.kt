@@ -68,7 +68,7 @@ fun ProductsScreen(
 
             // Category filter
             ScrollableTabRow(
-                selectedTabIndex = selectedCategory?.ordinal ?: -1,
+                selectedTabIndex = selectedCategory?.ordinal?.minus(1) ?: -1,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Tab(
@@ -76,11 +76,11 @@ fun ProductsScreen(
                     onClick = { selectedCategory = null },
                     text = { Text(stringResource(R.string.category_all)) }
                 )
-                ProductCategory.values().forEach { category ->
+                ProductCategory.all.forEach { category ->
                     Tab(
                         selected = selectedCategory == category,
                         onClick = { selectedCategory = category },
-                        text = { Text(category.name.lowercase().replaceFirstChar { it.uppercase() }) }
+                        text = { Text(category.displayName) }
                     )
                 }
             }
@@ -135,7 +135,7 @@ private fun ProductCard(
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = product.category.name,
+                    text = product.category,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

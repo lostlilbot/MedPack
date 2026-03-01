@@ -39,7 +39,7 @@ class AddProductViewModel @Inject constructor(
                 id = UUID.randomUUID().toString(),
                 name = name,
                 description = description,
-                category = category,
+                category = category.name,
                 price = price,
                 stockQuantity = stock,
                 sku = sku,

@@ -122,8 +122,13 @@ private fun OrderCard(
 }
 
 @Composable
-private fun OrderStatusChip(status: OrderStatus) {
-    val (color, text) = when (status) {
+private fun OrderStatusChip(status: String) {
+    val orderStatus = try {
+        OrderStatus.valueOf(status.uppercase())
+    } catch (e: Exception) {
+        OrderStatus.PENDING
+    }
+    val (color, text) = when (orderStatus) {
         OrderStatus.PENDING -> MaterialTheme.colorScheme.error to stringResource(R.string.status_pending)
         OrderStatus.APPROVED -> MaterialTheme.colorScheme.primary to stringResource(R.string.status_approved)
         OrderStatus.SENT -> MaterialTheme.colorScheme.tertiary to stringResource(R.string.status_sent)

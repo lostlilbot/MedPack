@@ -43,7 +43,7 @@ class CheckoutViewModel @Inject constructor(
         viewModelScope.launch {
             cartRepository.getCartItems(userId).collect { items ->
                 _cartItems.value = items
-                _cartTotal.value = items.sumOf { it.totalPrice }
+                _cartTotal.value = items.sumOf { it.total }
             }
         }
     }
@@ -52,11 +52,22 @@ class CheckoutViewModel @Inject constructor(
         viewModelScope.launch {
             _isLoading.value = true
             
-            val user = authRepository.getCurrentUser() ?: User()
+            val user = authRepository.getCurrentUser()
             
             orderRepository.createOrder(
-                user = user.copy(address = address, phoneNumber = phone),
-                cartItems = _cartItems.value,
+                buyerId = user?.id ?: userId,
+                items = _cartItems.value.map { cartItem ->
+                    com.medpack.app.domain.model.OrderItem(
+                        productId = cartItem.productId,
+                        productName = cartItem.productName,
+                        quantity = cartItem.quantity,
+                        price = cartItem.price
+                    )
+                },
+                total = _cartTotal.value,
+                buyerName = user?.name ?: "",
+                buyerAddress = address,
+                buyerPhone = phone,
                 salespersonName = salesperson,
                 notes = notes
             ).onSuccess {

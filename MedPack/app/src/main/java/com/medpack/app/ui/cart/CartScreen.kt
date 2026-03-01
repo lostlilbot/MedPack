@@ -130,11 +130,11 @@ private fun CartItemCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = item.product?.name ?: "Product",
+                    text = item.productName,
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = "$${String.format("%.2f", item.product?.price ?: 0.0)}",
+                    text = "${String.format("%.2f", item.price)}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

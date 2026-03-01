@@ -32,7 +32,7 @@ class CartViewModel @Inject constructor(
         viewModelScope.launch {
             cartRepository.getCartItems(userId).collect { items ->
                 _cartItems.value = items
-                _cartTotal.value = items.sumOf { it.totalPrice }
+                _cartTotal.value = items.sumOf { it.total }
             }
         }
     }

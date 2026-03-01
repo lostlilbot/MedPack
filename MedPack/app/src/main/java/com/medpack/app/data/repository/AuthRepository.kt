@@ -95,4 +95,26 @@ class AuthRepository @Inject constructor(
     }
     
     fun isLoggedIn(): Boolean = auth.currentUser != null
+    
+    suspend fun getUserById(userId: String): Result<User> {
+        return try {
+            val doc = firestore.collection("users").document(userId).get().await()
+            if (doc.exists()) {
+                Result.success(doc.toObject(User::class.java)!!)
+            } else {
+                Result.failure(Exception("User not found"))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+    
+    fun getCurrentUser(): User? {
+        val firebaseUser = auth.currentUser ?: return null
+        return User(
+            id = firebaseUser.uid,
+            email = firebaseUser.email ?: "",
+            name = firebaseUser.displayName ?: ""
+        )
+    }
 }
